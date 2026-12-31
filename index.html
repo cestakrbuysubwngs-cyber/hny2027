@@ -841,7 +841,7 @@
         <div class="chat-wrap">
             <div class="chat-header">
                 <div class="chat-dot"></div>
-                <span>เอลล์ 🤍</span>
+                <span>เอลฟ์ 🤍</span>
             </div>
             <div class="chat-box" id="chat-box"></div>
             <div class="chat-choices" id="chat-choices"></div>
@@ -1084,7 +1084,7 @@
         function chatStep2(reply) {
             chatChoices.innerHTML = '';
             addMsg(reply, 'right');
-            sendWithTyping('เอลล์มีอะไรจะให้ดูด้วยแหละ', 800, () => {
+            sendWithTyping('เอลฟ์มีอะไรจะให้ดูด้วยแหละ', 800, () => {
                 setChoices([
                     { label: 'อะไรอ่ะ', action: () => chatStep3('อะไรอ่ะ') },
                     { label: 'ขอดูหน่อย', action: () => chatStep3('ขอดูหน่อย') }
@@ -1096,7 +1096,7 @@
             chatChoices.innerHTML = '';
             addMsg(reply, 'right');
             sendWithTyping('ใกล้ปีใหม่แล้วเนอะ', 800, () => {
-                sendWithTyping('หวังว่าตุ๋ยอ้วนคงชอบ เอลล์ตั้งใจทำมากเลย', 800, () => {
+                sendWithTyping('หวังว่าตุ๋ยอ้วนคงชอบ เอลฟ์ตั้งใจทำมากเลย', 800, () => {
                     setChoices([
                         { label: 'ชอบอยู่แล้ว › ไปดูกัน!', action: () => {
                             setBg('bg-night-stars');
