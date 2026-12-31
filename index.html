@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy New Year 2027 🏮 สำหรับตุ๋ยอ้วน</title>
+    <link href="https://fonts.googleapis.com/css2?family=Itim&family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Prompt', sans-serif;
+            min-height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background: #14162e;
+            color: #3d312e;
+            user-select: none;
+        }
+
+        input {
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        /* ปุ่มเพลงมุมขวาบน */
+        .music-btn {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            z-index: 200;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(8px);
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.22);
+            transition: transform 0.2s;
+        }
+        .music-btn:hover { transform: scale(1.08); }
+        .music-btn.playing { animation: spin 5s linear infinite; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* พื้นหลังโคมลอย */
+        .bg-lanterns {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(180deg, #1b1e4b 0%, #3d2c5e 52%, #7d4e6d 78%, #2e2447 100%);
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .water-reflection {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 22%;
+            background: linear-gradient(180deg, rgba(255, 190, 110, 0.25) 0%, rgba(28, 22, 48, 0.95) 100%);
+            border-top: 1px solid rgba(255, 220, 150, 0.35);
+            z-index: 0;
+        }
+
+        .lantern {
+            position: fixed;
+            bottom: -60px;
+            width: 28px;
+            height: 36px;
+            background: radial-gradient(circle at 50% 60%, #fff7d6 0%, #ffc46b 55%, #e67e22 100%);
+            border-radius: 6px 6px 10px 10px;
+            box-shadow: 0 0 18px rgba(255, 190, 90, 0.75);
+            opacity: 0.9;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.8); opacity: 0; }
+            15% { opacity: 0.9; }
+            85% { opacity: 0.85; }
+            100% { transform: translateY(-115vh) scale(1.05); opacity: 0; }
+        }
+
+        /* คอนเทนเนอร์ฉาก */
+        .scene {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 10;
+            animation: fadeIn 0.55s ease;
+        }
+        .hidden { display: none !important; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hand-title {
+            font-family: 'Itim', cursive;
+            font-size: 2.3rem;
+            color: #fff6e5;
+            text-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+            margin-bottom: 18px;
+            text-align: center;
+        }
+
+        .btn-pill {
+            background: linear-gradient(135deg, #f4a6b8, #e07290);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(224, 114, 144, 0.45), inset 0 2px 4px rgba(255,255,255,0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-pill:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 12px 24px rgba(224, 114, 144, 0.6); }
+        .btn-pill:active { transform: translateY(1px) scale(0.98); }
+
+        /* ================= ฉาก 1: ซองจดหมายมีมิติ ================= */
+        .envelope {
+            width: 280px;
+            height: 185px;
+            background: linear-gradient(160deg, #fffdf9 0%, #f7ebd9 100%);
+            border-radius: 12px;
+            position: relative;
+            box-shadow: 0 22px 44px rgba(0, 0, 0, 0.5), inset 0 2px 6px rgba(255,255,255,0.8);
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            border: 2px solid #ecdcc8;
+        }
+        .envelope:hover { transform: translateY(-4px) scale(1.05) rotate(-1deg); box-shadow: 0 28px 50px rgba(0,0,0,0.55); }
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 105px;
+            background: linear-gradient(180deg, #f3e4d0 0%, #e8d5bc 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.12));
+        }
+        .ribbon-band {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 16px;
+            background: linear-gradient(180deg, #f9d0d0 0%, #e8a5a5 100%);
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 2;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+        }
+        .ribbon-bow {
+            position: relative;
+            z-index: 3;
+            font-size: 2.9rem;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.25));
+            animation: bowBounce 2s ease-in-out infinite;
+        }
+        @keyframes bowBounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        /* ================= ฉาก 2: รหัสผ่าน ================= */
+        .hny-collage {
+            font-family: 'Itim', cursive;
+            font-size: 2.6rem;
+            color: #fff;
+            text-shadow: 0 4px 16px rgba(0,0,0,0.5);
+            line-height: 1.1;
+            margin-bottom: 14px;
+            text-align: center;
+        }
+        .hny-collage span {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 6px;
+            margin: 2px;
+            transform: rotate(-3deg);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.3);
+        }
+        .pass-boxes {
+            display: flex;
+            gap: 10px;
+            margin: 14px 0 18px;
+        }
+        .pass-box {
+            width: 52px;
+            height: 60px;
+            background: linear-gradient(180deg, #ffffff 0%, #f5ebd9 100%);
+            border: 2px solid #d4a373;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Itim', cursive;
+            font-size: 1.9rem;
+            color: #b5651d;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.28), inset 0 2px 4px rgba(255,255,255,0.9);
+        }
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            width: 280px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 16px;
+            border-radius: 20px;
+            box-shadow: 0 16px 36px rgba(0,0,0,0.35), inset 0 2px 0 rgba(255,255,255,0.9);
+        }
+        .key {
+            height: 46px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(180deg, #ffffff 0%, #e5e7eb 100%);
+            font-family: 'Prompt', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #374151;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #cbd5e1, 0 4px 8px rgba(0,0,0,0.08);
+            transition: transform 0.08s, box-shadow 0.08s;
+        }
+        .key:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #cbd5e1;
+            background: #fde2e4;
+        }
+        .pass-hint {
+            font-size: 0.85rem;
+            color: #ffe8cc;
+            margin-top: 10px;
+            min-height: 20px;
+        }
+
+        /* ================= ฉาก 3: แชทจำลอง (มีกรอบแชท + หัวแชท + จุดกำลังพิมพ์ 0.5 วิ) ================= */
+        .bg-stars-light {
+            position: fixed;
+            inset: 0;
+            background-color: #dceeff;
+            background-image:
+                radial-gradient(#8d6e63 1.5px, transparent 1.5px),
+                radial-gradient(#f4a6b8 2px, transparent 2px);
+            background-size: 46px 46px;
+            background-position: 0 0, 23px 23px;
+            z-index: 0;
+        }
+        .chat-wrap {
+            width: 100%;
+            max-width: 380px;
+            height: 82vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(12px);
+            border: 3px solid #f4a6b8;
+            border-radius: 26px;
+            box-shadow: 0 20px 44px rgba(214, 93, 122, 0.22), inset 0 2px 0 rgba(255,255,255,0.9);
+            overflow: hidden;
+        }
+        .chat-header {
+            background: rgba(255, 255, 255, 0.94);
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px dashed #f4c2c2;
+            font-weight: 600;
+            color: #4a2a32;
+            font-size: 1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+        }
+        .chat-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #4ade80;
+            box-shadow: 0 0 8px rgba(74, 222, 128, 0.85);
+        }
+        .chat-box {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .msg {
+            max-width: 78%;
+            padding: 10px 16px;
+            border-radius: 18px;
+            font-size: 0.96rem;
+            line-height: 1.45;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            animation: popMsg 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @keyframes popMsg {
+            from { opacity: 0; transform: scale(0.9) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .msg-left {
+            align-self: flex-start;
+            background: linear-gradient(135deg, #fbc2d0 0%, #f4a6b8 100%);
+            color: #4a2a32;
+            border-bottom-left-radius: 4px;
+        }
+        .msg-right {
+            align-self: flex-end;
+            background: #ffffff;
+            color: #4a3c38;
+            border-bottom-right-radius: 4px;
+            border: 1px solid #f4dde3;
+        }
+        /* จุดกำลังพิมพ์ ... */
+        .typing-bubble {
+            align-self: flex-start;
+            background: rgba(244, 166, 184, 0.55);
+            padding: 12px 16px;
+            border-radius: 18px;
+            border-bottom-left-radius: 4px;
+            display: flex;
+            gap: 5px;
+            align-items: center;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+        }
+        .typing-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #6b3b48;
+            animation: typingBounce 1.2s infinite ease-in-out;
+        }
+        .typing-dot:nth-child(2) { animation-delay: 0.18s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.36s; }
+        @keyframes typingBounce {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+            30% { transform: translateY(-5px); opacity: 1; }
+        }
+        .chat-choices {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 12px 14px 14px;
+            background: rgba(255, 255, 255, 0.9);
+            border-top: 2px dashed #f4c2c2;
+        }
+        .choice-btn {
+            background: #fff;
+            border: 1.5px solid #f4a6b8;
+            color: #6b4b53;
+            padding: 11px;
+            border-radius: 14px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #f4cdd7, 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.12s, background 0.15s;
+        }
+        .choice-btn:hover { background: #ffe4ec; transform: translateY(-1px); }
+        .choice-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #f4cdd7; }
+
+        /* ================= ฉาก 4: ควิซคำถาม ================= */
+        .bg-night-stars {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at top, #243b6b 0%, #101b36 100%);
+            z-index: 0;
+        }
+        .quiz-card {
+            background: linear-gradient(180deg, #fff2f6 0%, #fbdce6 100%);
+            width: 100%;
+            max-width: 350px;
+            padding: 26px 20px;
+            border-radius: 22px;
+            box-shadow: 0 20px 44px rgba(0,0,0,0.45), inset 0 2px 0 #fff;
+            text-align: center;
+            position: relative;
+            border: 3px solid #fff;
+        }
+        .quiz-step { font-size: 0.82rem; color: #a66c7b; margin-bottom: 6px; font-weight: 600; }
+        .quiz-q { font-family: 'Itim', cursive; font-size: 1.55rem; color: #4a2a32; margin-bottom: 18px; }
+        .quiz-opts { display: flex; flex-direction: column; gap: 10px; }
+        .quiz-btn {
+            background: #fff;
+            border: 1.5px solid #e6b8c4;
+            padding: 11px;
+            border-radius: 12px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 0.95rem;
+            color: #4a2a32;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #ebd0d8;
+            transition: background 0.15s, transform 0.1s;
+        }
+        .quiz-btn:hover { background: #fde6ed; }
+        .quiz-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #ebd0d8; }
+
+        /* ================= ฉาก 5: ตู้กาชาปอง 3D (ลูกบอลกองล่าง + สุ่มดีเลย์ 0.5 วิ) ================= */
+        .bg-pastel {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #fff5e6 0%, #e6f4ff 50%, #fce8f0 100%);
+            z-index: 0;
+        }
+        .gacha-machine {
+            width: 240px;
+            background: linear-gradient(135deg, #6da0ff 0%, #4477de 55%, #305bb8 100%);
+            border-radius: 26px;
+            padding: 14px 14px 18px;
+            box-shadow:
+                0 20px 36px rgba(48, 91, 184, 0.38),
+                0 8px 0 #264894,
+                inset 0 3px 4px rgba(255,255,255,0.45);
+            border: 3px solid #2b4fa3;
+            margin-bottom: 18px;
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.2s;
+        }
+        .gacha-machine:hover { transform: translateY(-2px); }
+        .gacha-window {
+            background: linear-gradient(180deg, #e0f0ff 0%, #bdd8fb 100%);
+            height: 160px;
+            border-radius: 16px;
+            margin-bottom: 12px;
+            border: 3px solid #fff;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 8px 18px rgba(30, 58, 138, 0.18);
+        }
+        /* แสงสะท้อนกระจกตู้กาชา */
+        .gacha-window::after {
+            content: '';
+            position: absolute;
+            top: -20%;
+            left: -20%;
+            width: 50%;
+            height: 150%;
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.45) 50%, rgba(255,255,255,0) 100%);
+            transform: rotate(22deg);
+            pointer-events: none;
+            z-index: 3;
+        }
+        .ball {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.85);
+            box-shadow:
+                inset -4px -4px 8px rgba(0,0,0,0.18),
+                inset 3px 3px 6px rgba(255,255,255,0.7),
+                0 3px 5px rgba(0,0,0,0.15);
+            position: absolute;
+            z-index: 1;
+        }
+        /* ตู้สั่นต่อเนื่องตอนกำลังสุ่ม */
+        .gacha-machine.shaking {
+            animation: shakeLoop 0.45s infinite ease-in-out;
+        }
+        @keyframes shakeLoop {
+            0%, 100% { transform: rotate(0) translateY(0); }
+            25% { transform: rotate(-4deg) translateY(-2px); }
+            75% { transform: rotate(4deg) translateY(-2px); }
+        }
+        /* ลูกบอลเด้งไปมาต่อเนื่องตอนสุ่ม */
+        .gacha-machine.shaking .ball {
+            animation: ballJump 0.5s infinite ease-in-out;
+        }
+        @keyframes ballJump {
+            0%, 100% { transform: translateY(0) rotate(0); }
+            50% { transform: translateY(-48px) rotate(120deg); }
+        }
+        .gacha-panel {
+            background: linear-gradient(180deg, #f5f9ff 0%, #dce7f7 100%);
+            border-radius: 14px;
+            padding: 10px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        .gacha-slot {
+            width: 74px;
+            height: 44px;
+            background: linear-gradient(180deg, #0f1d47 0%, #1e3a8a 100%);
+            border-radius: 10px;
+            border: 2px solid #93c5fd;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: inset 0 6px 10px rgba(0,0,0,0.55);
+        }
+        /* ลูกกาชาที่ตกลงมาในช่องรับ */
+        .dropped-ball {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #fff 0%, #ffd166 55%, #f59e0b 100%);
+            border: 2px solid #fff;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.4);
+            animation: dropIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        @keyframes dropIn {
+            0% { transform: translateY(-38px) scale(0.7); opacity: 0; }
+            100% { transform: translateY(0) scale(1); opacity: 1; }
+        }
+        .gacha-knob {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #ffe694 0%, #ffd166 55%, #d49b1a 100%);
+            border: 3px solid #b8800e;
+            position: relative;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.22);
+            transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .gacha-knob::after {
+            content: '';
+            position: absolute;
+            top: 6px;
+            bottom: 6px;
+            left: 50%;
+            width: 8px;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, #99690a, #d49b1a, #99690a);
+            border-radius: 4px;
+        }
+        .gacha-reward {
+            background: #fff;
+            border: 2px dashed #f4a6b8;
+            border-radius: 16px;
+            padding: 14px 22px;
+            margin: 6px 0 14px;
+            text-align: center;
+            min-width: 260px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        /* ================= ฉาก 5.5: หน้าเลือกรางวัลทั้ง 4 ข้อ ================= */
+        .reward-card-box {
+            background: rgba(255, 255, 255, 0.94);
+            border: 3px solid #f4a6b8;
+            border-radius: 22px;
+            padding: 24px 18px;
+            width: 100%;
+            max-width: 360px;
+            box-shadow: 0 18px 36px rgba(0,0,0,0.14);
+            text-align: center;
+        }
+        .reward-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 16px 0;
+        }
+        .reward-option {
+            background: #fff5f7;
+            border: 2px solid #f4a6b8;
+            border-radius: 14px;
+            padding: 13px 16px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #5a3a42;
+            cursor: pointer;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 3px 0 #f4cdd7;
+            transition: transform 0.15s, background 0.2s, border-color 0.2s;
+        }
+        .reward-option:hover {
+            background: #ffe0e8;
+            transform: translateY(-1px);
+        }
+        .reward-option.selected {
+            background: linear-gradient(135deg, #f4a6b8, #e07290);
+            color: #fff;
+            border-color: #c95674;
+            box-shadow: 0 3px 0 #b84866;
+        }
+        .reward-confirm-msg {
+            font-size: 0.92rem;
+            color: #d65d7a;
+            min-height: 22px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        /* ================= ฉาก 6: กล้องโพลารอยด์ ================= */
+        .bg-sea {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(180deg, #ffb482 0%, #f7d69e 35%, #5b9bd5 62%, #244b7a 100%);
+            z-index: 0;
+        }
+        .camera-body {
+            width: 210px;
+            height: 150px;
+            background: linear-gradient(180deg, #ffffff 0%, #f3efe8 100%);
+            border-radius: 22px;
+            position: relative;
+            box-shadow: 0 20px 38px rgba(0,0,0,0.38);
+            border: 4px solid #2b2b2b;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 5;
+            transition: transform 0.15s;
+        }
+        .camera-body:active { transform: scale(0.95); }
+        .camera-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 46px;
+            background: #2b2b2b;
+            border-radius: 0 0 16px 16px;
+        }
+        .camera-lens {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: #1f2937;
+            border: 7px solid #e5e7eb;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+            position: relative;
+            z-index: 2;
+        }
+        .camera-lens::after {
+            content: '';
+            position: absolute;
+            inset: 14px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #60a5fa, #0f172a);
+        }
+        .camera-stripe {
+            position: absolute;
+            bottom: 8px;
+            left: 22px;
+            width: 24px;
+            height: 10px;
+            background: linear-gradient(90deg, #ef4444, #f59e0b, #10b981, #3b82f6);
+            border-radius: 2px;
+            z-index: 3;
+        }
+        .polaroid-stack {
+            display: flex;
+            gap: 12px;
+            margin-top: 22px;
+            justify-content: center;
+        }
+        .polaroid-card {
+            background: #fff;
+            padding: 8px 8px 18px 8px;
+            border-radius: 6px;
+            width: 140px;
+            box-shadow: 0 14px 28px rgba(0,0,0,0.35);
+            text-align: center;
+            transform: rotate(-3deg);
+            animation: slideOut 0.65s ease;
+        }
+        .polaroid-card:last-child { transform: rotate(3deg); }
+        @keyframes slideOut {
+            from { opacity: 0; transform: translateY(-40px) scale(0.8); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .polaroid-card img {
+            width: 100%;
+            height: 125px;
+            object-fit: cover;
+            border-radius: 3px;
+            background: #f3e8dc;
+        }
+        .polaroid-card p {
+            font-family: 'Itim', cursive;
+            font-size: 0.85rem;
+            color: #4a3c38;
+            margin-top: 6px;
+        }
+
+        /* ================= ฉาก 7: จดหมายปิดท้าย ================= */
+        .letter-paper {
+            background: rgba(255, 250, 240, 0.96);
+            border: 2px dashed #e6b89c;
+            border-radius: 18px;
+            padding: 18px;
+            max-width: 360px;
+            width: 100%;
+            box-shadow: 0 16px 36px rgba(0,0,0,0.4);
+            text-align: left;
+            font-size: 0.92rem;
+            line-height: 1.7;
+            color: #4a3c38;
+            max-height: 46vh;
+            overflow-y: auto;
+            margin-bottom: 14px;
+        }
+
+        /* ================= ฉาก 8: เคาท์ดาวน์ 3 2 1 + พลุ ================= */
+        .fireworks-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .countdown-number {
+            font-family: 'Itim', cursive;
+            font-size: 7rem;
+            color: #fff6d6;
+            text-shadow: 0 0 30px rgba(255, 209, 102, 0.9), 0 0 60px rgba(255, 117, 143, 0.6);
+            animation: countPop 0.9s ease forwards;
+            z-index: 15;
+        }
+        @keyframes countPop {
+            0% { transform: scale(0.4); opacity: 0; }
+            40% { transform: scale(1.18); opacity: 1; }
+            85% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1.35); opacity: 0; }
+        }
+        .hny-final-box {
+            text-align: center;
+            z-index: 15;
+            animation: finalReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes finalReveal {
+            from { opacity: 0; transform: translateY(20px) scale(0.85); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .hny-final-title {
+            font-family: 'Itim', cursive;
+            font-size: 3.1rem;
+            color: #fff;
+            text-shadow:
+                0 0 20px rgba(255, 209, 102, 0.95),
+                0 0 40px rgba(244, 166, 184, 0.85),
+                0 4px 12px rgba(0, 0, 0, 0.5);
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+        .hny-final-sub {
+            font-size: 1.05rem;
+            color: #ffe8cc;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+            margin-bottom: 24px;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop preload="auto">
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+    <button id="music-toggle" class="music-btn" onclick="toggleMusic()">🔇</button>
+
+    <!-- พื้นหลังเปลี่ยนตามฉาก -->
+    <div id="bg-lanterns" class="bg-lanterns"></div>
+    <div id="bg-water" class="water-reflection"></div>
+    <div id="bg-stars-light" class="bg-stars-light hidden"></div>
+    <div id="bg-night-stars" class="bg-night-stars hidden"></div>
+    <div id="bg-pastel" class="bg-pastel hidden"></div>
+    <div id="bg-sea" class="bg-sea hidden"></div>
+
+    <!-- ฉาก 1: เปิดซองจดหมาย -->
+    <div id="scene-1" class="scene">
+        <div class="hand-title">เปิดเลย</div>
+        <div class="envelope" onclick="openEnvelope()">
+            <div class="ribbon-band"></div>
+            <div class="ribbon-bow">🎀</div>
+        </div>
+    </div>
+
+    <!-- ฉาก 2: ใส่รหัสผ่าน -->
+    <div id="scene-2" class="scene hidden">
+        <div class="hny-collage">
+            <div><span style="background:#f4a6b8;">H</span><span style="background:#ffd166;color:#333;">a</span><span style="background:#72efdd;color:#333;">p</span><span style="background:#c77dff;">p</span><span style="background:#ff9f1c;">y</span></div>
+            <div><span style="background:#8ecae6;color:#333;">n</span><span style="background:#f4a6b8;">e</span><span style="background:#ffd166;color:#333;">w</span><span style="background:#a3b18a;">Y</span><span style="background:#ff758f;">e</span><span style="background:#c77dff;">a</span><span style="background:#f4a6b8;">r</span></div>
+        </div>
+        <div class="pass-boxes" id="pass-boxes">
+            <div class="pass-box"></div><div class="pass-box"></div><div class="pass-box"></div><div class="pass-box"></div>
+        </div>
+        <div class="keypad">
+            <button class="key" onclick="pressKey('1')">1</button>
+            <button class="key" onclick="pressKey('2')">2</button>
+            <button class="key" onclick="pressKey('3')">3</button>
+            <button class="key" onclick="pressKey('4')">4</button>
+            <button class="key" onclick="pressKey('5')">5</button>
+            <button class="key" onclick="pressKey('6')">6</button>
+            <button class="key" onclick="pressKey('7')">7</button>
+            <button class="key" onclick="pressKey('8')">8</button>
+            <button class="key" onclick="pressKey('9')">9</button>
+            <button class="key" style="visibility:hidden;"></button>
+            <button class="key" onclick="pressKey('0')">0</button>
+            <button class="key" onclick="delKey()">⌫</button>
+        </div>
+        <div class="pass-hint" id="pass-hint">ใบ้: ลองกด 2607 นะ</div>
+    </div>
+
+    <!-- ฉาก 3: แชทจำลอง -->
+    <div id="scene-3" class="scene hidden">
+        <div class="chat-wrap">
+            <div class="chat-header">
+                <div class="chat-dot"></div>
+                <span>เอลล์ 🤍</span>
+            </div>
+            <div class="chat-box" id="chat-box"></div>
+            <div class="chat-choices" id="chat-choices"></div>
+        </div>
+    </div>
+
+    <!-- ฉาก 4: ควิซ 2 ข้อ -->
+    <div id="scene-4" class="scene hidden">
+        <div class="quiz-card" id="quiz-card">
+            <div class="quiz-step" id="quiz-step">ข้อ 1 จาก 2</div>
+            <div class="quiz-q" id="quiz-q">ปีนี้เราทะเลาะกันกี่ครั้ง?</div>
+            <div class="quiz-opts" id="quiz-opts"></div>
+        </div>
+    </div>
+
+    <!-- ฉาก 5: ตู้กาชาปอง (สุ่มได้ "ขออะไรก็ได้" เสมอ) -->
+    <div id="scene-5" class="scene hidden">
+        <div class="hand-title" style="color:#5a4a42;text-shadow:none;">หมุนตู้กาชาเลย</div>
+        <div class="gacha-machine" id="gacha-machine" onclick="spinGacha()">
+            <div class="gacha-window" id="gacha-window"></div>
+            <div class="gacha-panel">
+                <div class="gacha-slot" id="gacha-slot"></div>
+                <div class="gacha-knob" id="gacha-knob"></div>
+            </div>
+        </div>
+        <div class="gacha-reward" id="gacha-reward">แตะตู้เพื่อหมุนสุ่มรางวัลนะ ✨</div>
+        <button class="btn-pill hidden" id="btn-after-gacha" onclick="goSceneRewardList()">ดูตัวเลือกรางวัล ›</button>
+    </div>
+
+    <!-- ฉาก 5.5: หน้าเลือกรางวัลทั้ง 4 ข้อ -->
+    <div id="scene-reward-list" class="scene hidden">
+        <div class="reward-card-box">
+            <div class="hand-title" style="color:#5a3a42;text-shadow:none;font-size:1.85rem;margin-bottom:6px;">เลือกรางวัลของตุ๋ยอ้วน 🎁</div>
+            <p style="font-size:0.88rem;color:#8c6a72;">เลือกได้ 1 อย่างจากรายการนี้เลยนะ</p>
+            <div class="reward-list">
+                <button class="reward-option" onclick="selectReward(this, '1. ชาบู 2 มื้อ')">
+                    <span>1. ชาบู 2 มื้อ</span><span>🍲</span>
+                </button>
+                <button class="reward-option" onclick="selectReward(this, '2. ชาบู + นวด')">
+                    <span>2. ชาบู + นวด</span><span>💆‍♀️</span>
+                </button>
+                <button class="reward-option" onclick="selectReward(this, '3. สกิน Valorant ที่อยากได้')">
+                    <span>3. สกิน Valorant ที่อยากได้</span><span>🎮</span>
+                </button>
+                <button class="reward-option" onclick="selectReward(this, '4. ขออะไรก็ได้')">
+                    <span>4. ขออะไรก็ได้</span><span>✨</span>
+                </button>
+            </div>
+            <div class="reward-confirm-msg" id="reward-confirm-msg"></div>
+            <button class="btn-pill hidden" id="btn-after-reward" onclick="goScene6()">ไปถ่ายรูปกัน ›</button>
+        </div>
+    </div>
+
+    <!-- ฉาก 6: กล้องโพลารอยด์ -->
+    <div id="scene-6" class="scene hidden">
+        <div class="hand-title">ยิ้มหน่อย 📸</div>
+        <div class="camera-body" onclick="snapPhoto()">
+            <div class="camera-lens"></div>
+            <div class="camera-bottom"></div>
+            <div class="camera-stripe"></div>
+        </div>
+        <div class="polaroid-stack" id="polaroid-stack"></div>
+        <button class="btn-pill hidden" id="btn-to-letter" style="margin-top:18px;" onclick="goScene7()">อ่านสิ่งที่อยากบอก ›</button>
+    </div>
+
+    <!-- ฉาก 7: จดหมายปิดท้าย -->
+    <div id="scene-7" class="scene hidden">
+        <div class="polaroid-stack" style="margin-top:0;margin-bottom:14px;">
+            <div class="polaroid-card" style="width:120px;">
+                <img src="photo.jpg" alt="รูปที่ 1">
+            </div>
+            <div class="polaroid-card" style="width:120px;">
+                <img src="photo2.jpg" alt="รูปที่ 2">
+            </div>
+        </div>
+        <div class="letter-paper">
+            <strong>ถึง ตุ๋ยอ้วน 🤍</strong><br><br>
+            ขอบคุณที่ยังอยู่ข้างๆ กันมาตลอดนะคะ ปีนี้เจอเรื่องอะไรมาเยอะแยะเบย ทั้งเรื่องที่ทำให้ยิ้มได้และเรื่องที่เหนื่อยมากๆ ตุ๋ยอ้วนเก่งสุดๆเลย ที่ผ่านทุกอย่างมาได้<br><br>
+            ปีหน้าขอให้ตุ๋ยอ้วนแฮปปี้ทุกวัน ยิ้มเยอะๆ กินอิ่มนอนหลับ ไม่นอยด์ไม่เหนื่อยใจ โลกใจดีกับตุ๋ยอ้วนเยอะๆ และได้ทำทุกอย่างที่อยากทำเลยนะคะ<br><br>
+            ปีหน้าก็ขออยู่ข้างๆนะคะ 🤍<br><br>
+            <strong>Happy New Year 2027 🎉✨</strong>
+        </div>
+        <button class="btn-pill" onclick="goScene8()">ไปเคาท์ดาวน์กัน ›</button>
+    </div>
+
+    <!-- ฉาก 8: นับถอยหลัง 3 2 1 + พลุ + Happy New Year -->
+    <div id="scene-8" class="scene hidden" style="background: radial-gradient(circle at bottom, #1f1b38 0%, #090a18 100%);">
+        <canvas id="fireworks-canvas" class="fireworks-canvas"></canvas>
+        <div id="countdown-display" class="countdown-number hidden"></div>
+        <div id="hny-final-box" class="hny-final-box hidden">
+            <div class="hny-final-title">Happy New Year<br>2027 🎉</div>
+            <div class="hny-final-sub">ขอให้เป็นปีที่ดีที่สุดของตุ๋ยอ้วนเลยนะ 🤍</div>
+            <button class="btn-pill" onclick="location.reload()">ดูอีกครั้ง</button>
+        </div>
+    </div>
+
+    <script>
+        /* สร้างโคมลอยพื้นหลัง */
+        const bgLanterns = document.getElementById('bg-lanterns');
+        for (let i = 0; i < 18; i++) {
+            const l = document.createElement('div');
+            l.className = 'lantern';
+            l.style.left = (Math.random() * 96) + '%';
+            l.style.animationDuration = (9 + Math.random() * 10) + 's';
+            l.style.animationDelay = (-Math.random() * 15) + 's';
+            l.style.transform = `scale(${0.5 + Math.random() * 0.7})`;
+            bgLanterns.appendChild(l);
+        }
+
+        /* ระบบเพลง */
+        let isPlaying = false;
+        const music = document.getElementById('bg-music');
+        const musicBtn = document.getElementById('music-toggle');
+
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                musicBtn.innerText = '🔇';
+                musicBtn.classList.remove('playing');
+                isPlaying = false;
+            } else {
+                music.play().catch(() => {});
+                musicBtn.innerText = '🎵';
+                musicBtn.classList.add('playing');
+                isPlaying = true;
+            }
+        }
+        function startMusicAuto() {
+            if (isPlaying) return;
+            music.volume = 0.5;
+            music.play().then(() => {
+                musicBtn.innerText = '🎵';
+                musicBtn.classList.add('playing');
+                isPlaying = true;
+            }).catch(() => {});
+        }
+
+        function setBg(name) {
+            ['bg-lanterns','bg-water','bg-stars-light','bg-night-stars','bg-pastel','bg-sea'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            if (name === 'lanterns') {
+                document.getElementById('bg-lanterns').classList.remove('hidden');
+                document.getElementById('bg-water').classList.remove('hidden');
+            } else {
+                document.getElementById(name).classList.remove('hidden');
+            }
+        }
+
+        function showScene(id) {
+            document.querySelectorAll('.scene').forEach(s => s.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        /* ฉาก 1 -> ฉาก 2 */
+        function openEnvelope() {
+            startMusicAuto();
+            showScene('scene-2');
+        }
+
+        /* ฉาก 2: รหัสผ่าน */
+        const PASSCODE = "2607";
+        let inputCode = "";
+
+        function renderPass() {
+            const boxes = document.querySelectorAll('#pass-boxes .pass-box');
+            boxes.forEach((b, i) => b.innerText = inputCode[i] || '');
+        }
+        function pressKey(n) {
+            if (inputCode.length >= 4) return;
+            inputCode += n;
+            renderPass();
+            if (inputCode.length === 4) {
+                if (inputCode === PASSCODE) {
+                    setTimeout(() => {
+                        setBg('bg-stars-light');
+                        showScene('scene-3');
+                        startChat();
+                    }, 300);
+                } else {
+                    document.getElementById('pass-hint').innerText = 'รหัสยังไม่ถูกลองดูวันเกิดตุ๋ยอ้วนดูนะ';
+                    setTimeout(() => { inputCode = ""; renderPass(); }, 400);
+                }
+            }
+        }
+        function delKey() {
+            inputCode = inputCode.slice(0, -1);
+            renderPass();
+        }
+
+        /* ฉาก 3: แชทจำลอง + ดีเลย์จุดกำลังพิมพ์ (...) 0.5 วินาที */
+        const chatBox = document.getElementById('chat-box');
+        const chatChoices = document.getElementById('chat-choices');
+
+        function addMsg(text, side) {
+            const m = document.createElement('div');
+            m.className = 'msg ' + (side === 'left' ? 'msg-left' : 'msg-right');
+            m.innerText = text;
+            chatBox.appendChild(m);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function sendWithTyping(text, delayMs, callback) {
+            const typing = document.createElement('div');
+            typing.className = 'typing-bubble';
+            typing.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+            chatBox.appendChild(typing);
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            setTimeout(() => {
+                typing.remove();
+                addMsg(text, 'left');
+                if (callback) callback();
+            }, delayMs);
+        }
+
+        function setChoices(items) {
+            chatChoices.innerHTML = '';
+            items.forEach(it => {
+                const b = document.createElement('button');
+                b.className = 'choice-btn';
+                b.innerText = it.label;
+                b.onclick = it.action;
+                chatChoices.appendChild(b);
+            });
+        }
+
+        function startChat() {
+            chatBox.innerHTML = '';
+            sendWithTyping('สวัสดีค้าบ', 800, () => {
+                sendWithTyping('ตุ๋ยอ้วนอยู่มั้ย', 800, () => {
+                    setChoices([
+                        { label: 'อยู่ๆ', action: () => chatStep2('อยู่ๆ') },
+                        { label: 'มีไรอ่ะ', action: () => chatStep2('มีไรอ่ะ') }
+                    ]);
+                });
+            });
+        }
+
+        function chatStep2(reply) {
+            chatChoices.innerHTML = '';
+            addMsg(reply, 'right');
+            sendWithTyping('เอลล์มีอะไรจะให้ดูด้วยแหละ', 800, () => {
+                setChoices([
+                    { label: 'อะไรอ่ะ', action: () => chatStep3('อะไรอ่ะ') },
+                    { label: 'ขอดูหน่อย', action: () => chatStep3('ขอดูหน่อย') }
+                ]);
+            });
+        }
+
+        function chatStep3(reply) {
+            chatChoices.innerHTML = '';
+            addMsg(reply, 'right');
+            sendWithTyping('ใกล้ปีใหม่แล้วเนอะ', 800, () => {
+                sendWithTyping('หวังว่าตุ๋ยอ้วนคงชอบ เอลล์ตั้งใจทำมากเลย', 800, () => {
+                    setChoices([
+                        { label: 'ชอบอยู่แล้ว › ไปดูกัน!', action: () => {
+                            setBg('bg-night-stars');
+                            showScene('scene-4');
+                            renderQuiz();
+                        }}
+                    ]);
+                });
+            });
+        }
+
+        /* ฉาก 4: ควิซ (เพิ่มช่องพิมพ์คำตอบเองได้) */
+        const quizData = [
+            { q: 'ปีนี้เราทะเลาะกันกี่ครั้ง?', opts: ['นับไม่ถ้วน', 'ไม่เคย', 'นิดหน่อย'] },
+            { q: 'ดีใจมั้ยที่มีเอลล์อยู่ข้างๆ?', opts: ['ที่สุดในโลก', 'ดีใจมากกก', 'ไม่ค่อยน้า (หยอก)'] }
+        ];
+        let qIdx = 0;
+        let userAnswers = [];
+
+        function renderQuiz() {
+            const card = document.getElementById('quiz-card');
+            if (qIdx >= quizData.length) {
+                card.innerHTML = `
+                    <div class="quiz-step">สรุปผล</div>
+                    <div class="quiz-q">ตอบครบ ${quizData.length} ข้อแล้ว<br>เก่งมากก ❤️</div>
+                    <div style="font-size:0.88rem;color:#6b4b53;margin-bottom:16px;text-align:left;background:#fff;padding:12px;border-radius:12px;">
+                        ${quizData.map((item, i) => `<strong>${i + 1}. ${item.q}</strong><br>คำตอบ: <span style="color:#d65d7a;">${userAnswers[i]}</span>`).join('<br><br>')}
+                    </div>
+                    <button class="btn-pill" onclick="goScene5()">ไปต่อ ›</button>
+                `;
+                return;
+            }
+            const item = quizData[qIdx];
+            document.getElementById('quiz-step').innerText = `ข้อ ${qIdx + 1} จาก ${quizData.length}`;
+            document.getElementById('quiz-q').innerText = item.q;
+            const optsEl = document.getElementById('quiz-opts');
+            optsEl.innerHTML = '';
+
+            // ปุ่มตัวเลือกเดิม
+            item.opts.forEach(o => {
+                const b = document.createElement('button');
+                b.className = 'quiz-btn';
+                b.innerText = o;
+                b.onclick = () => {
+                    userAnswers.push(o);
+                    qIdx++;
+                    renderQuiz();
+                };
+                optsEl.appendChild(b);
+            });
+
+            // เพิ่มช่องพิมพ์คำตอบเอง
+            const customWrap = document.createElement('div');
+            customWrap.style.cssText = 'display:flex; gap:6px; margin-top:6px;';
+            customWrap.innerHTML = `
+                <input type="text" id="custom-ans" placeholder="หรือพิมพ์คำตอบเองตรงนี้..." 
+                    style="flex:1; padding:10px 12px; border-radius:12px; border:1.5px solid #e6b8c4; font-family:'Prompt',sans-serif; font-size:0.9rem; outline:none;">
+                <button class="quiz-btn" style="padding:10px 14px; background:#f4a6b8; color:#fff; border-color:#f4a6b8; font-weight:600; box-shadow:none;" onclick="submitCustomAns()">ส่ง</button>
+            `;
+            optsEl.appendChild(customWrap);
+        }
+
+        function submitCustomAns() {
+            const val = document.getElementById('custom-ans').value.trim();
+            if (!val) return;
+            userAnswers.push(val);
+            qIdx++;
+            renderQuiz();
+        }
+
+        /* ฉาก 5: ตู้กาชาปอง (ลูกบอลกองรวมกันด้านล่าง + สุ่มดีเลย์ 0.5 วิ) */
+        const gachaBalls = document.getElementById('gacha-window');
+        const ballColors = ['#ffd166', '#ff758f', '#72efdd', '#c77dff', '#ffffff', '#ff9f1c'];
+        gachaBalls.innerHTML = '';
+
+        const ballPositions = [
+            // ชั้นล่างสุด
+            { b: 2, l: 6 }, { b: 2, l: 34 }, { b: 2, l: 62 }, { b: 2, l: 90 }, { b: 2, l: 118 }, { b: 2, l: 146 }, { b: 2, l: 174 },
+            // ชั้นที่ 2
+            { b: 22, l: 18 }, { b: 24, l: 48 }, { b: 20, l: 76 }, { b: 23, l: 105 }, { b: 21, l: 134 }, { b: 24, l: 162 },
+            // ชั้นที่ 3
+            { b: 42, l: 32 }, { b: 45, l: 62 }, { b: 43, l: 92 }, { b: 44, l: 120 }, { b: 40, l: 148 },
+            // ชั้นที่ 4 (ยอดกอง)
+            { b: 62, l: 50 }, { b: 64, l: 82 }, { b: 61, l: 114 }
+        ];
+
+        ballPositions.forEach((pos, i) => {
+            const b = document.createElement('div');
+            b.className = 'ball';
+            b.style.bottom = pos.b + 'px';
+            b.style.left = pos.l + 'px';
+            b.style.background = `radial-gradient(circle at 30% 30%, #ffffff 0%, ${ballColors[i % ballColors.length]} 60%)`;
+            b.style.animationDelay = (Math.random() * 0.35) + 's';
+            b.style.zIndex = Math.floor(100 - pos.b);
+            gachaBalls.appendChild(b);
+        });
+
+        let knobDeg = 0;
+        let isSpinning = false;
+
+        function goScene5() {
+            setBg('bg-pastel');
+            showScene('scene-5');
+        }
+
+        function spinGacha() {
+            if (isSpinning) return;
+            isSpinning = true;
+
+            const machine = document.getElementById('gacha-machine');
+            const knob = document.getElementById('gacha-knob');
+            const slot = document.getElementById('gacha-slot');
+            const rewardBox = document.getElementById('gacha-reward');
+
+            knobDeg += 360;
+            knob.style.transform = `rotate(${knobDeg}deg)`;
+            slot.innerHTML = '';
+            document.getElementById('btn-after-gacha').classList.add('hidden');
+
+            machine.classList.add('shaking');
+            rewardBox.innerHTML = `กำลังสุ่มรางวัล... ลุ้นกันนะ ✨`;
+
+            setTimeout(() => {
+                machine.classList.remove('shaking');
+                const drop = document.createElement('div');
+                drop.className = 'dropped-ball';
+                slot.appendChild(drop);
+
+                rewardBox.innerHTML = `รางวัลของเธอคือ ... <br><strong style="color:#d65db1;font-size:1.25rem;">ขออะไรก็ได้ ✨</strong>`;
+                document.getElementById('btn-after-gacha').classList.remove('hidden');
+                isSpinning = false;
+            }, 1000);
+        }
+
+        /* ฉาก 5.5: หน้าเลือกรางวัลทั้ง 4 ข้อ */
+        function goSceneRewardList() {
+            setBg('bg-pastel');
+            showScene('scene-reward-list');
+        }
+
+        function selectReward(el, label) {
+            document.querySelectorAll('.reward-option').forEach(btn => btn.classList.remove('selected'));
+            el.classList.add('selected');
+            document.getElementById('reward-confirm-msg').innerText = `แคปหน้าจอนี้ไว้นะ: เลือก "${label}" 🎉`;
+            document.getElementById('btn-after-reward').classList.remove('hidden');
+        }
+
+        /* ฉาก 6: กล้องโพลารอยด์ */
+        let shotCount = 0;
+        function goScene6() {
+            setBg('bg-sea');
+            showScene('scene-6');
+        }
+        function snapPhoto() {
+            if (shotCount >= 2) return;
+            const stack = document.getElementById('polaroid-stack');
+            const p = document.createElement('div');
+            p.className = 'polaroid-card';
+            if (shotCount === 0) {
+                p.innerHTML = `<img src="photo.jpg" alt="1"><p>กอดตุ๋ยอ้วนอุ่นมากๆ</p>`;
+            } else {
+                p.innerHTML = `<img src="photo2.jpg" alt="2"><p>ตุ๋ยอ้วนน่ารักที่สุดในโลก</p>`;
+                document.getElementById('btn-to-letter').classList.remove('hidden');
+            }
+            stack.appendChild(p);
+            shotCount++;
+        }
+
+        /* ฉาก 7: จดหมายปิดท้าย */
+        function goScene7() {
+            setBg('lanterns');
+            showScene('scene-7');
+        }
+
+        /* ฉาก 8: นับถอยหลัง 3 2 1 + พลุเต็มจอ */
+        let fireworksTimer = null;
+
+        function goScene8() {
+            setBg('bg-night-stars');
+            showScene('scene-8');
+            const countEl = document.getElementById('countdown-display');
+            const finalBox = document.getElementById('hny-final-box');
+            finalBox.classList.add('hidden');
+            countEl.classList.remove('hidden');
+
+            let count = 3;
+            function showNextCount() {
+                if (count > 0) {
+                    countEl.innerText = count;
+                    countEl.style.animation = 'none';
+                    void countEl.offsetWidth;
+                    countEl.style.animation = 'countPop 0.9s ease forwards';
+                    count--;
+                    setTimeout(showNextCount, 1000);
+                } else {
+                    countEl.classList.add('hidden');
+                    finalBox.classList.remove('hidden');
+                    startFireworks();
+                }
+            }
+            showNextCount();
+        }
+
+        function startFireworks() {
+            const canvas = document.getElementById('fireworks-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const particles = [];
+            const colors = ['#ffd166', '#ff758f', '#72efdd', '#c77dff', '#ff9f1c', '#ffffff', '#8ecae6'];
+
+            function createBurst(x, y) {
+                const count = 48 + Math.floor(Math.random() * 24);
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                for (let i = 0; i < count; i++) {
+                    const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.15);
+                    const speed = 2 + Math.random() * 5.2;
+                    particles.push({
+                        x, y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        alpha: 1,
+                        decay: 0.012 + Math.random() * 0.014,
+                        color,
+                        size: 2 + Math.random() * 2.5
+                    });
+                }
+            }
+
+            createBurst(canvas.width * 0.3, canvas.height * 0.32);
+            createBurst(canvas.width * 0.7, canvas.height * 0.28);
+            createBurst(canvas.width * 0.5, canvas.height * 0.22);
+
+            if (fireworksTimer) clearInterval(fireworksTimer);
+            fireworksTimer = setInterval(() => {
+                const x = canvas.width * (0.15 + Math.random() * 0.7);
+                const y = canvas.height * (0.15 + Math.random() * 0.4);
+                createBurst(x, y);
+            }, 650);
+
+            function animate() {
+                ctx.fillStyle = 'rgba(9, 10, 24, 0.22)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.06;
+                    p.alpha -= p.decay;
+
+                    if (p.alpha <= 0) {
+                        particles.splice(i, 1);
+                        continue;
+                    }
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fill();
+                }
+                ctx.globalAlpha = 1;
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+    </script>
+</body>
+</html>
